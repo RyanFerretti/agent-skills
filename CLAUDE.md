@@ -54,3 +54,4 @@ Before creating or significantly improving a skill, read `docs/lessons-from-buil
 
 - **get-date**: Simple skill that runs `date` — good reference for minimal skill structure
 - **codex-review**: Complex iterative review loop between Claude and OpenAI Codex CLI using `codex exec --json` with session resume via thread IDs
+- **imessage-reader**: Read-only iMessage/SMS reader. `scripts/imessage.py` is a stdlib-only CLI + library (decodes `attributedBody`, merges a person's chats, names group senders from Contacts). Tests use synthetic fixture DBs: `python3 -m unittest discover -s imessage-reader/tests`. Never commit real message data.

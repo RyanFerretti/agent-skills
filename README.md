@@ -6,6 +6,7 @@ A collection of custom skills for Claude Code and other AI coding agents.
 
 - **get-date** — Returns the current date and time
 - **codex-review** — Iterative code review loop between Claude and OpenAI Codex CLI
+- **imessage-reader** — Read and search your iMessage/SMS history on macOS (read-only, stdlib Python; needs Full Disk Access)
 
 ## Usage
 
