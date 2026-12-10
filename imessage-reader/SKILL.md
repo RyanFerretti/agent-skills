@@ -10,15 +10,17 @@ Reads `~/Library/Messages/chat.db` and the local Contacts databases through a st
 **Requires** macOS, `python3`, and Full Disk Access for the app running this terminal (System Settings > Privacy & Security > Full Disk Access, then restart that app). On an access error, tell the user exactly that; don't try workarounds.
 
 ```bash
-IM="python3 ${CLAUDE_SKILL_DIR}/scripts/imessage.py"   # CLAUDE_SKILL_DIR = this skill's base directory
+im() { python3 "${CLAUDE_SKILL_DIR}/scripts/imessage.py" "$@"; }   # CLAUDE_SKILL_DIR = this skill's base directory
 ```
+
+Shell state doesn't carry over between Bash calls, so put that function definition at the start of each call. Use a function, not `IM="python3 …"; $IM`: zsh doesn't split a variable into words, so that form fails there.
 
 ## Finding the conversation
 
 ```bash
-$IM chats                          # most recent 25 conversations: ID, last message, count, name
-$IM chats --match "sam"            # by contact name, nickname, number, email or group name
-$IM chats --sort count --since 90d # most active lately
+im chats                          # most recent 25 conversations: ID, last message, count, name
+im chats --match "sam"            # by contact name, nickname, number, email or group name
+im chats --sort count --since 90d # most active lately
 ```
 
 A conversation is one person (all their iMessage, SMS, RCS and email threads merged) or one group chat. The `ID` column is what `--chat` takes.
@@ -26,15 +28,15 @@ A conversation is one person (all their iMessage, SMS, RCS and email threads mer
 ## Reading and searching
 
 ```bash
-$IM messages --with "Sam Lee"                     # last 50 with a person (name, phone or email)
-$IM messages --chat 42 --since 2026-11-01         # a group chat (or any conversation) by ID
-$IM messages --since today                        # everything today, across all chats
-$IM messages --search "flight" --context 3        # search all chats; show 3 messages around each hit
-$IM messages --with "Sam Lee" --search dinner --search lunch   # repeated --search means any of them
-$IM messages --regex '\b\d{3}-\d{4}\b' --chat 42
-$IM messages --from "Sam Lee" --include-groups    # what Sam sent, in 1:1 and group chats
-$IM messages --search "birthday" --count          # how many, per conversation and per sender
-$IM messages --with "Sam Lee" --json --limit 0 > <scratch-dir>/sam.jsonl   # export for analysis
+im messages --with "Sam Lee"                     # last 50 with a person (name, phone or email)
+im messages --chat 42 --since 2026-11-01         # a group chat (or any conversation) by ID
+im messages --since today                        # everything today, across all chats
+im messages --search "flight" --context 3        # search all chats; show 3 messages around each hit
+im messages --with "Sam Lee" --search dinner --search lunch   # repeated --search means any of them
+im messages --regex '\b\d{3}-\d{4}\b' --chat 42
+im messages --from "Sam Lee" --include-groups    # what Sam sent, in 1:1 and group chats
+im messages --search "birthday" --count          # how many, per conversation and per sender
+im messages --with "Sam Lee" --json --limit 0 > <scratch-dir>/sam.jsonl   # export for analysis
 ```
 
 - `--since` / `--until` take `today`, `yesterday`, `12h`, `7d`, `3w`, `YYYY-MM`, `YYYY-MM-DD` or `"YYYY-MM-DD HH:MM"`. A bare date in `--until` includes that whole day.
