@@ -7,6 +7,8 @@ A collection of custom skills for Claude Code and other AI coding agents.
 - **get-date** — Returns the current date and time
 - **codex-review** — Iterative code review loop between Claude and OpenAI Codex CLI
 - **imessage-reader** — Read and search your iMessage/SMS history on macOS (read-only, stdlib Python; needs Full Disk Access)
+- **finder** — `/finder` reveals the files created in the previous turn in Finder, selected together and ready to drag into email or Slack
+- **agy-delegate** — Delegates scoped coding, analysis, or review tasks from Claude Code to Google Antigravity (`agy -p`) in an isolated worktree with session resume
 
 ## Usage
 
