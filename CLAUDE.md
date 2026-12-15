@@ -53,7 +53,7 @@ Before creating or significantly improving a skill, read `docs/lessons-from-buil
 ## Current Skills
 
 - **get-date**: Simple skill that runs `date` — good reference for minimal skill structure
-- **codex-review**: Complex iterative review loop between Claude and OpenAI Codex CLI using `codex exec --json` with session resume via thread IDs
+- **codex-review**: Lean 1-2 round review loop with OpenAI Codex CLI (`codex exec --json`, resume via thread ID). Codex flags only material blocking issues; Claude triages (fix / dismiss with rationale / escalate P0-P1 disagreements) and hard-stops after round 2
 - **imessage-reader**: Read-only iMessage/SMS reader. `scripts/imessage.py` is a stdlib-only CLI + library (decodes `attributedBody`, merges a person's chats, names group senders from Contacts). Tests use synthetic fixture DBs: `python3 -m unittest discover -s imessage-reader/tests`. Never commit real message data.
 - **finder**: User-only `/finder` slash command (`disable-model-invocation: true`). `scripts/reveal.sh` groups paths by folder and runs one AppleScript `reveal` per folder, which opens one window with all of that folder's files selected, then prints the `Opened:` summary.
 - **agy-delegate**: Delegates scoped implementation, refactoring, analysis, or second-opinion review tasks from Claude Code to the unmodified Google Antigravity CLI (`agy -p --output-format json`) with worktree isolation and `agy -r <conversation_id>` resume.
